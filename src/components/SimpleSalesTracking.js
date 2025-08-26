@@ -1,0 +1,45 @@
+import { useState } from "react";
+
+export default function SimpleSalesTracking() {
+  const [sales, setSales] = useState([
+    { code: "SHK-2025-00123", status: "Redeemed", student: "Student #A102", date: "15 Aug 2025" },
+    { code: "SHK-2025-00124", status: "Available", student: "-", date: "-" },
+    { code: "SHK-2025-00125", status: "Redeemed", student: "Student #B210", date: "18 Aug 2025" },
+  ]);
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-8">
+      <h1 className="text-2xl font-bold mb-6">Simple Sales Tracking</h1>
+
+      <section className="bg-white rounded-2xl shadow p-6 mb-8">
+        <h2 className="text-xl font-bold mb-4">Sales Tracking (Agents)</h2>
+        <table className="w-full text-left border">
+          <thead className="bg-gray-100">
+            <tr>
+              <th className="p-2 border">Code</th>
+              <th className="p-2 border">Status</th>
+              <th className="p-2 border">Redeemed By</th>
+              <th className="p-2 border">Date</th>
+              <th className="p-2 border">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sales.map((s, i) => (
+              <tr key={i}>
+                <td className="p-2 border">{s.code}</td>
+                <td className={`p-2 border ${s.status === "Redeemed" ? "text-green-600" : "text-yellow-600"}`}>{s.status}</td>
+                <td className="p-2 border">{s.student}</td>
+                <td className="p-2 border">{s.date}</td>
+                <td className="p-2 border">
+                  {s.status === "Available" && (
+                    <button className="bg-blue-500 text-white rounded px-3 py-1 text-sm">Mark as Sold</button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  );
+}
